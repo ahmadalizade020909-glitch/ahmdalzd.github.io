@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Play a game of chess on Ahmad Alizada's portfolio — challenge a friend or play against a simple bot.">
+  <title>Chess — Ahmad Alizada</title>
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="chess.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Ahmad Alizada home">AA<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="chess.html" aria-current="page">Chess</a>
+        <a class="nav-cta" href="projects.html">See what I make <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero container chess-hero">
+      <p class="eyebrow"><span class="status-dot"></span> Think past the next move</p>
+      <h1>A quiet board,<br><em>a loud mind.</em></h1>
+      <p class="page-lede">Chess is one of my favorite ways to slow down and calculate. Play a quick match against a lightweight bot or pass the screen with a friend.</p>
+      <div class="page-hero-foot"><span>INTERACTIVE BOARD</span><span>CHESS / 04</span></div>
+    </section>
+
+    <section class="chess-section">
+      <div class="container chess-layout">
+        <div class="board-wrap">
+          <div class="board-bar">
+            <div class="player-tag">
+              <span class="piece-dot black-dot" aria-hidden="true"></span>
+              <span id="top-player-label">Black (Bot)</span>
+            </div>
+            <div class="captured-row" id="captured-by-black" aria-label="Pieces captured by Black"></div>
+          </div>
+
+          <div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div>
+
+          <div class="board-bar">
+            <div class="player-tag">
+              <span class="piece-dot white-dot" aria-hidden="true"></span>
+              <span>White (You)</span>
+            </div>
+            <div class="captured-row" id="captured-by-white" aria-label="Pieces captured by White"></div>
+          </div>
+        </div>
+
+        <aside class="chess-panel" aria-label="Game controls and status">
+          <div class="section-label"><span>01</span> GAME STATUS</div>
+          <h2 class="chess-status" id="chess-status" aria-live="polite">White to move.</h2>
+          <p class="chess-substatus" id="chess-substatus">Select any white piece to see legal moves.</p>
+
+          <div class="chess-controls">
+            <div class="mode-switch" role="group" aria-label="Game mode">
+              <button class="mode-btn is-active" type="button" data-mode="bot">vs Bot</button>
+              <button class="mode-btn" type="button" data-mode="pvp">2 Players</button>
+            </div>
+            <div class="action-row">
+              <button class="button button-dark" type="button" id="reset-game">New game</button>
+              <button class="button button-outline" type="button" id="undo-move">Undo</button>
+            </div>
+          </div>
+
+          <div class="moves-box">
+            <div class="moves-head">
+              <span>MOVE LOG</span>
+              <span id="move-count">0 MOVES</span>
+            </div>
+            <ol class="move-list" id="move-list"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark footer-mark" href="index.html">AA<span>.</span></a>
+      <p>Made with curiosity in Baku <span aria-hidden="true">✳</span></p>
+      <a class="github-link" href="https://github.com/ahmdalzd" target="_blank" rel="noopener noreferrer" aria-label="Ahmad Alizada on GitHub (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.73.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.24-5.1 5.52.4.35.75 1.02.75 2.06v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <span class="footer-copy">© <span data-year>2026</span> Ahmad Alizada</span>
+    </div>
+  </footer>
+</body>
+</html>

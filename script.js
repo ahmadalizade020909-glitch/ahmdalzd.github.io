@@ -21,19 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  // Chessboard glow follows the pointer
-  const root = document.documentElement;
-  let frame = 0;
-  window.addEventListener("pointermove", (e) => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      root.style.setProperty("--mx", e.clientX + "px");
-      root.style.setProperty("--my", e.clientY + "px");
-      frame = 0;
-    });
-  }, { passive: true });
-
   document.querySelectorAll("[data-year]").forEach((year) => {
     year.textContent = String(new Date().getFullYear());
   });
