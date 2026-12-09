@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Meet Ahmad Alizada: computer science student, problem-solver, chess player, and lifelong learner in Baku.">
+  <title>About Ahmad — Ahmad Alizada</title>
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="nav container" aria-label="Main navigation">
+    <a class="wordmark" href="index.html" aria-label="Ahmad Alizada home">AA<span>.</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
+    <div class="nav-links" id="nav-links"><a href="index.html">Home</a><a class="active" href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a><a class="nav-cta" href="projects.html">See what I make <span aria-hidden="true">↗</span></a></div>
+  </nav></header>
+  <main id="main">
+    <section class="page-hero container">
+      <p class="eyebrow"><span class="status-dot"></span> A work in progress, by design</p>
+      <h1>A little about<br><em>how I think.</em></h1>
+      <p class="page-lede">I’m a computer science student in Baku. I like breaking a big question into small ones — then staying curious long enough to find a way through.</p>
+      <div class="page-hero-foot"><span>BAKU, AZERBAIJAN</span><span>ABOUT / 01</span></div>
+    </section>
+
+    <section class="about-profile container">
+      <div class="about-photo"><img src="assets/avatar.svg" alt="Illustrated portrait representing Ahmad Alizada"></div>
+      <div class="about-text">
+        <div class="section-label"><span>01</span> The short version</div>
+        <h2>Part logic.<br>Part <em>let’s find out.</em></h2>
+        <p>I’m drawn to things that reward patience. A math problem that refuses to budge, a chess position with more than one good move, a program that needs one more round of debugging — that’s the fun bit.</p>
+        <p>Outside class, I make time for the gym and for projects that help me learn by doing. I’m still figuring things out, and that’s a big part of the point.</p>
+        <div class="trait-row"><span>Curiosity</span><span>Consistency</span><span>Good questions</span></div>
+      </div>
+    </section>
+
+    <section class="game-section">
+      <div class="container">
+        <div class="game-heading">
+          <div><div class="section-label"><span>02</span> A playable résumé</div><h2>Choose a <em>path.</em></h2></div>
+          <p>Pick a card to reveal what each interest has taught me. Four little checkpoints; no high score required.</p>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-label"><span>LEARNING XP</span><span><b data-xp>0</b> / 4 CHECKPOINTS</span></div>
+          <div class="xp-track" role="progressbar" aria-label="Learning checkpoints completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span data-xp-bar></span></div>
+        </div>
+        <div class="path-grid">
+          <button class="path-card" type="button" aria-expanded="false">
+            <span class="path-number">01</span><span class="path-icon" aria-hidden="true">∑</span>
+            <span class="path-title">Competitive math</span><span class="path-hint">The joy is in the proof <span aria-hidden="true">+</span></span>
+            <span class="path-detail">It trained me to sit with a tough problem, test a few approaches, and enjoy the moment the pieces finally fit.</span>
+          </button>
+          <button class="path-card" type="button" aria-expanded="false">
+            <span class="path-number">02</span><span class="path-icon chess-icon" aria-hidden="true">♞</span>
+            <span class="path-title">Chess</span><span class="path-hint">Think past the next move <span aria-hidden="true">+</span></span>
+            <span class="path-detail">Chess is a reminder that a clever idea still needs a plan — and that it helps to stay calm when the board changes.</span>
+          </button>
+          <button class="path-card" type="button" aria-expanded="false">
+            <span class="path-number">03</span><span class="path-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="path-title">Programming</span><span class="path-hint">Turn an idea into a thing <span aria-hidden="true">+</span></span>
+            <span class="path-detail">I’m learning to make software one deliberate step at a time: sketch, build, break it, and understand why.</span>
+          </button>
+          <button class="path-card" type="button" aria-expanded="false">
+            <span class="path-number">04</span><span class="path-icon" aria-hidden="true">↗</span>
+            <span class="path-title">Gym</span><span class="path-hint">Show up, then show up again <span aria-hidden="true">+</span></span>
+            <span class="path-detail">Progress is rarely dramatic on a single day. The gym keeps me honest about consistency and patient with the process.</span>
+          </button>
+        </div>
+        <p class="game-feedback" data-game-feedback aria-live="polite">Your path starts with one click.</p>
+      </div>
+    </section>
+    <section class="about-next container">
+      <div class="section-label"><span>03</span> Keep exploring</div>
+      <h2>Ideas are better<br>when they <em>ship.</em></h2>
+      <a class="button button-dark" href="projects.html">See my projects <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <a class="wordmark footer-mark" href="index.html">AA<span>.</span></a><p>Made with curiosity in Baku <span aria-hidden="true">✳</span></p>
+    <a class="github-link" href="https://github.com/ahmdalzd" target="_blank" rel="noopener noreferrer" aria-label="Ahmad Alizada on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.73.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.24-5.1 5.52.4.35.75 1.02.75 2.06v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub <span aria-hidden="true">↗</span></a>
+    <span class="footer-copy">© <span data-year>2026</span> Ahmad Alizada</span>
+  </div></footer>
+</body>
+</html>
