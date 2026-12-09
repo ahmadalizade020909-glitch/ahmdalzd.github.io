@@ -1,17 +1,138 @@
-/* Medals */
-.medals { padding-block: 0 104px; }
-.medals h2 { margin: 17px 0 34px; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.12; font-weight: 700; letter-spacing: -.05em; }
-.medal-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.medal { display: flex; align-items: center; gap: 20px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #12162f; transition: transform .25s, border-color .25s, box-shadow .25s; }
-.medal:hover { transform: translateY(-4px); }
-.medal-gold:hover { border-color: #ffd76a; box-shadow: 0 16px 40px -18px rgba(255,215,106,.6); }
-.medal-bronze:hover { border-color: #d08a52; box-shadow: 0 16px 40px -18px rgba(208,138,82,.55); }
-.medal-disc { flex: none; width: 66px; height: 66px; display: grid; place-items: center; border-radius: 50%; color: rgba(13,15,31,.55); font-size: 26px; box-shadow: inset 0 0 0 5px rgba(255,255,255,.22), 0 0 24px var(--glow); }
-.medal-gold { --glow: rgba(255,215,106,.45); }
-.medal-bronze { --glow: rgba(208,138,82,.4); }
-.medal-gold .medal-disc { background: radial-gradient(circle at 32% 28%, #fff1b0, #ffc93c 45%, #b9801a); }
-.medal-bronze .medal-disc { background: radial-gradient(circle at 32% 28%, #f4c39b, #cd7f45 45%, #84491f); }
-.medal strong { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
-.medal div > span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
-.medal em { display: block; margin-top: 2px; font-family: var(--mono); font-size: 11px; font-style: normal; letter-spacing: .06em; color: var(--orange); }
-@media (max-width: 850px) { .medal-list { grid-template-columns: 1fr; } .medals { padding-bottom: 76px; } }
+/* Ambient background & smooth page transitions */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(47, 105, 87, 0.085), transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(232, 135, 92, 0.085), transparent 42%),
+    radial-gradient(circle at 72% 84%, rgba(117, 166, 131, 0.095), transparent 48%);
+}
+
+.ambient-bg::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background-image: radial-gradient(rgba(29, 39, 35, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 55% 40%, rgba(0, 0, 0, 0.45), transparent 78%);
+  animation: ambientDrift 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.ambient-orb--green {
+  width: min(46vw, 520px);
+  height: min(46vw, 520px);
+  top: -120px;
+  left: -110px;
+  background: rgba(47, 105, 87, 0.16);
+  animation: orbFloatA 22s ease-in-out infinite alternate;
+}
+
+.ambient-orb--orange {
+  width: min(38vw, 430px);
+  height: min(38vw, 430px);
+  top: 24%;
+  right: -110px;
+  background: rgba(232, 135, 92, 0.15);
+  animation: orbFloatB 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb--mint {
+  width: min(44vw, 490px);
+  height: min(44vw, 490px);
+  bottom: -150px;
+  left: 26%;
+  background: rgba(117, 166, 131, 0.16);
+  animation: orbFloatC 28s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(48px, 36px, 0) scale(1.08); }
+}
+
+@keyframes orbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-44px, 42px, 0) scale(0.95); }
+}
+
+@keyframes orbFloatC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(34px, -38px, 0) scale(1.06); }
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-18px, -14px, 0); }
+}
+
+/* Top transition bar & page fade */
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2.5px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--green), var(--orange));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.route-progress.is-active {
+  opacity: 1;
+  transform: scaleX(0.78);
+}
+
+.route-progress.is-done {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 0.18s ease-out, opacity 0.25s ease 0.12s;
+}
+
+main {
+  animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.is-leaving main {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg::before,
+  .ambient-orb {
+    animation: none !important;
+  }
+  main,
+  body.is-leaving main,
+  .route-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+}
