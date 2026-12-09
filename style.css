@@ -1,4 +1,4 @@
-/* Ambient background & smooth page transitions */
+/* Cool animated background */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -6,16 +6,16 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 18%, rgba(47, 105, 87, 0.085), transparent 44%),
-    radial-gradient(circle at 86% 14%, rgba(232, 135, 92, 0.085), transparent 42%),
-    radial-gradient(circle at 72% 84%, rgba(117, 166, 131, 0.095), transparent 48%);
+    radial-gradient(circle at 12% 18%, rgba(47, 105, 87, 0.09), transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(232, 135, 92, 0.09), transparent 42%),
+    radial-gradient(circle at 72% 84%, rgba(117, 166, 131, 0.1), transparent 48%);
 }
 
 .ambient-bg::before {
   content: "";
   position: absolute;
   inset: -12%;
-  background-image: radial-gradient(rgba(29, 39, 35, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(29, 39, 35, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(ellipse at 55% 40%, rgba(0, 0, 0, 0.45), transparent 78%);
   animation: ambientDrift 26s ease-in-out infinite alternate;
@@ -25,7 +25,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(72px);
-  opacity: 0.55;
+  opacity: 0.58;
   will-change: transform;
 }
 
@@ -34,7 +34,7 @@
   height: min(46vw, 520px);
   top: -120px;
   left: -110px;
-  background: rgba(47, 105, 87, 0.16);
+  background: rgba(47, 105, 87, 0.17);
   animation: orbFloatA 22s ease-in-out infinite alternate;
 }
 
@@ -43,7 +43,7 @@
   height: min(38vw, 430px);
   top: 24%;
   right: -110px;
-  background: rgba(232, 135, 92, 0.15);
+  background: rgba(232, 135, 92, 0.16);
   animation: orbFloatB 26s ease-in-out infinite alternate;
 }
 
@@ -52,7 +52,7 @@
   height: min(44vw, 490px);
   bottom: -150px;
   left: 26%;
-  background: rgba(117, 166, 131, 0.16);
+  background: rgba(117, 166, 131, 0.17);
   animation: orbFloatC 28s ease-in-out infinite alternate;
 }
 
@@ -76,7 +76,7 @@
   100% { transform: translate3d(-18px, -14px, 0); }
 }
 
-/* Top transition bar & page fade */
+/* Cool page-switch transition */
 .route-progress {
   position: fixed;
   top: 0;
@@ -126,9 +126,7 @@ body.is-leaving main {
 
 @media (prefers-reduced-motion: reduce) {
   .ambient-bg::before,
-  .ambient-orb {
-    animation: none !important;
-  }
+  .ambient-orb,
   main,
   body.is-leaving main,
   .route-progress {
