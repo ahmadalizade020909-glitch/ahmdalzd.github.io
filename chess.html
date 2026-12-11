@@ -48,7 +48,15 @@
             <div class="captured-row" id="captured-by-black" aria-label="Pieces captured by Black"></div>
           </div>
 
-          <div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div>
+          <div class="board-stage">
+            <div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div>
+            <div class="board-overlay" id="board-overlay" aria-live="polite" hidden>
+              <div class="board-overlay-card">
+                <p class="board-overlay-text" id="board-overlay-text"></p>
+                <span class="board-overlay-timer" id="board-overlay-timer"></span>
+              </div>
+            </div>
+          </div>
 
           <div class="board-bar">
             <div class="player-tag">
