@@ -14,6 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-game");
   const undoBtn = document.getElementById("undo-move");
   const modeBtns = document.querySelectorAll(".mode-btn");
+  const overlayEl = document.getElementById("board-overlay");
+  const overlayTextEl = document.getElementById("board-overlay-text");
+  const overlayTimerEl = document.getElementById("board-overlay-timer");
+
+  const INTRO_MESSAGE =
+    "HI, I'M AHMAD. IF YOU WANT TO KNOW MORE ABOUT ME, YOU HAVE TO BEAT MY BOT";
+  const CHECKMATE_MESSAGE =
+    "I always dreamed of achievments, and I always worked really hard for it. I failed every single time, but I learned how to get up every single time. I will never stop and never look back until I get everything I want. I promise.";
 
   const SYMBOLS = {
     wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
@@ -29,11 +37,54 @@ document.addEventListener("DOMContentLoaded", () => {
   let legalMoves = [];
   let mode = "bot";
   let gameOver = false;
+  let isLocked = false;
   let history = [];
   let moveNotation = [];
   let capturedByWhite = [];
   let capturedByBlack = [];
   let botTimer = null;
+  let overlayTimeout = null;
+  let overlayInterval = null;
+
+  function clearBoardOverlay() {
+    clearTimeout(overlayTimeout);
+    clearInterval(overlayInterval);
+    isLocked = false;
+    if (overlayEl) {
+      overlayEl.hidden = true;
+    }
+  }
+
+  function showBoardOverlay(message, durationSeconds, onComplete) {
+    clearBoardOverlay();
+    if (!overlayEl || !overlayTextEl) {
+      if (onComplete) onComplete();
+      return;
+    }
+
+    isLocked = true;
+    overlayTextEl.textContent = message;
+    overlayEl.hidden = false;
+
+    let remaining = durationSeconds;
+    if (overlayTimerEl) {
+      overlayTimerEl.textContent =
+        durationSeconds === 5 ? `Starting in ${remaining}s` : `${remaining}s`;
+    }
+
+    overlayInterval = setInterval(() => {
+      remaining -= 1;
+      if (overlayTimerEl && remaining > 0) {
+        overlayTimerEl.textContent =
+          durationSeconds === 5 ? `Starting in ${remaining}s` : `${remaining}s`;
+      }
+    }, 1000);
+
+    overlayTimeout = setTimeout(() => {
+      clearBoardOverlay();
+      if (onComplete) onComplete();
+    }, durationSeconds * 1000);
+  }
 
   function createInitialBoard() {
     return [
@@ -222,6 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const winner = turn === "w" ? "Black" : "White";
         statusEl.textContent = `Checkmate — ${winner} wins.`;
         substatusEl.textContent = "Click New game to play again.";
+        render();
+        showBoardOverlay(CHECKMATE_MESSAGE, 60, () => {
+          render();
+        });
+        return;
       } else {
         statusEl.textContent = "Stalemate — Draw.";
         substatusEl.textContent = "No legal moves remaining.";
@@ -292,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function handleSquareClick(r, c) {
-    if (gameOver) return;
+    if (gameOver || isLocked) return;
     if (mode === "bot" && turn === "b") return;
 
     const targetMove = legalMoves.find(m => m.to[0] === r && m.to[1] === c);
@@ -371,11 +427,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     moveListEl.scrollTop = moveListEl.scrollHeight;
     moveCountEl.textContent = `${moveNotation.length} ${moveNotation.length === 1 ? "MOVE" : "MOVES"}`;
-    undoBtn.disabled = history.length === 0;
+    undoBtn.disabled = history.length === 0 || isLocked;
   }
 
   function resetGame() {
     clearTimeout(botTimer);
+    clearBoardOverlay();
     board = createInitialBoard();
     turn = "w";
     selected = null;
@@ -385,15 +442,21 @@ document.addEventListener("DOMContentLoaded", () => {
     moveNotation = [];
     capturedByWhite = [];
     capturedByBlack = [];
-    statusEl.textContent = "White to move.";
-    substatusEl.textContent = "Select any white piece to see legal moves.";
+    statusEl.textContent = "Get ready...";
+    substatusEl.textContent = "The match starts in 5 seconds.";
     render();
+
+    showBoardOverlay(INTRO_MESSAGE, 5, () => {
+      statusEl.textContent = "White to move.";
+      substatusEl.textContent = "Select any white piece to see legal moves.";
+      render();
+    });
   }
 
   resetBtn.addEventListener("click", resetGame);
 
   undoBtn.addEventListener("click", () => {
-    if (!history.length) return;
+    if (!history.length || isLocked) return;
     clearTimeout(botTimer);
     const steps = mode === "bot" && turn === "w" && history.length >= 2 ? 2 : 1;
     let prev;
