@@ -25,14 +25,47 @@
       <div class="page-hero-foot"><span>BAKU, AZERBAIJAN</span><span>ABOUT / 01</span></div>
     </section>
 
+    <style>
+      .about-profile .bg-timeline { position: relative; margin: 30px 0 0; padding: 0; list-style: none; }
+      .about-profile .bg-timeline::before { content: ""; position: absolute; left: 21px; top: 30px; bottom: 30px; width: 3px; background: linear-gradient(#2f6957, #e8875c); }
+      .about-profile .bg-item { position: relative; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+      .about-profile .bg-node { position: relative; z-index: 1; flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #2f6957; color: #fff; font-weight: 700; box-shadow: 0 0 0 6px #f5f4ef; }
+      .about-profile .bg-now .bg-node { background: #e8875c; animation: bg-pulse 2s infinite; }
+      .about-profile .bg-now .bg-node::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+      .about-profile .bg-card { flex: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; padding: 22px; background: #fff; border: 1px solid #dedfd6; border-radius: 14px; transition: transform .25s, box-shadow .25s; }
+      .about-profile .bg-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(29,39,35,.12); }
+      .about-profile .bg-icon { grid-row: span 2; width: 58px; height: 58px; padding: 13px; border-radius: 12px; background: #dce8df; fill: none; stroke: #2f6957; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .about-profile .bg-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; }
+      .about-profile .bg-status { padding: 2px 10px; border-radius: 20px; background: #dce8df; color: #2f6957; font-weight: 600; }
+      .about-profile .bg-years { color: #6c746f; }
+      .about-profile .bg-card h3 { margin: 8px 0 0; font-size: 23px; letter-spacing: -.03em; }
+      .about-profile .bg-now .bg-card { background: #1d2723; border-color: #1d2723; color: #fff; }
+      .about-profile .bg-now .bg-icon { background: #33413b; stroke: #f0a27c; }
+      .about-profile .bg-now .bg-status { background: #e8875c; color: #1d2723; }
+      .about-profile .bg-now .bg-years { color: #c5ccc7; }
+      @keyframes bg-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(232,135,92,.6); }
+        100% { box-shadow: 0 0 0 14px rgba(232,135,92,0); }
+      }
+      @media (max-width: 600px) {
+        .about-profile .bg-icon { display: none; }
+        .about-profile .bg-card { grid-template-columns: 1fr; padding: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .about-profile .bg-now .bg-node { animation: none; }
+      }
+    </style>
+
     <section class="about-profile container">
       <div class="about-photo"><img src="assets/avatar.svg" alt="Illustrated portrait representing Ahmad Alizada"></div>
       <div class="about-text">
         <div class="section-label"><span>01</span> Background</div>
+        <h2>School then,<br><em>university now.</em></h2>
         <ol class="bg-timeline">
           <li class="bg-item bg-done">
             <span class="bg-node" aria-hidden="true">✓</span>
             <div class="bg-card">
+              <svg class="bg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6M12 5V2h4"/></svg>
               <div class="bg-meta"><span class="bg-status">Graduated</span><span class="bg-years">2020 — 2026</span></div>
               <h3>Shamkir KBTL</h3>
             </div>
@@ -40,6 +73,7 @@
           <li class="bg-item bg-now">
             <span class="bg-node" aria-hidden="true"></span>
             <div class="bg-card">
+              <svg class="bg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>
               <div class="bg-meta"><span class="bg-status">Studying</span><span class="bg-years">BSCS · 2030</span></div>
               <h3>ADA University</h3>
             </div>
@@ -84,26 +118,49 @@
       </div>
     </section>
 
+    <style>
+      #olympiad .award-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: 100%; margin: 32px 0 0; padding: 0; list-style: none; }
+      #olympiad .award-card { --metal: #b9774a; --shine: #e3ad83; --edge: #8a5331; margin: 0; padding: 30px 20px 26px; text-align: center; background: #f5f4ef; border: 1px solid #dedfd6; border-top: 4px solid var(--metal); border-radius: 10px; }
+      #olympiad .award-gold { --metal: #d5a021; --shine: #f7d774; --edge: #9a7010; background: linear-gradient(#fbf3d9, #f5f4ef 70%); }
+      #olympiad .award-card svg { display: block; width: 110px; height: 143px; margin: 0 auto 18px; }
+      #olympiad .award-title { display: block; font-size: 22px; font-weight: 600; }
+      #olympiad .award-year { display: block; margin-top: 4px; color: #6c746f; }
+      @media (max-width: 700px) {
+        #olympiad .award-list { grid-template-columns: 1fr; }
+      }
+    </style>
+
     <section class="olympiad container" id="olympiad">
       <div class="olympiad-heading">
         <div><div class="section-label"><span>03</span> Olympiad Journey</div><h2>Three years,<br><em>three medals.</em></h2></div>
         <p>Each olympiad was a reminder that steady practice beats a lucky day.</p>
       </div>
-      <ol class="medal-list">
-        <li class="medal-item">
-          <span class="medal-year">RFO 2024</span>
-          <span class="medal-icon medal-gold" aria-hidden="true">✳</span>
-          <span class="medal-title">Gold medal</span>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="medal" viewBox="0 0 100 130">
+          <path d="M18 0H42L60 52H36Z" fill="#2f6957"/>
+          <path d="M82 0H58L40 52H64Z" fill="#e8875c"/>
+          <circle cx="50" cy="86" r="40" style="fill:var(--metal);stroke:var(--edge);stroke-width:3"/>
+          <circle cx="50" cy="86" r="30" style="fill:var(--shine);stroke:var(--edge);stroke-width:1.5"/>
+          <path d="M50 66L55 79L69 80L58 89L62 103L50 95L38 103L42 89L31 80L45 79Z" style="fill:var(--edge)"/>
+        </symbol>
+      </svg>
+
+      <ol class="award-list">
+        <li class="award-card award-gold">
+          <svg viewBox="0 0 100 130" role="img" aria-label="Gold medal"><use href="#medal"/></svg>
+          <span class="award-title">Gold medal</span>
+          <span class="award-year">RFO 2024</span>
         </li>
-        <li class="medal-item">
-          <span class="medal-year">RFO 2025</span>
-          <span class="medal-icon medal-bronze" aria-hidden="true">✳</span>
-          <span class="medal-title">Bronze medal</span>
+        <li class="award-card">
+          <svg viewBox="0 0 100 130" role="img" aria-label="Bronze medal"><use href="#medal"/></svg>
+          <span class="award-title">Bronze medal</span>
+          <span class="award-year">RFO 2025</span>
         </li>
-        <li class="medal-item">
-          <span class="medal-year">RFO 2026</span>
-          <span class="medal-icon medal-bronze" aria-hidden="true">✳</span>
-          <span class="medal-title">Bronze medal</span>
+        <li class="award-card">
+          <svg viewBox="0 0 100 130" role="img" aria-label="Bronze medal"><use href="#medal"/></svg>
+          <span class="award-title">Bronze medal</span>
+          <span class="award-year">RFO 2026</span>
         </li>
       </ol>
     </section>
