@@ -164,7 +164,6 @@ h1 em, h2 em, .serif-accent { color: var(--green); font-family: var(--serif); fo
 .white-dot { background: #ffffff; }
 .black-dot { background: var(--ink); }
 .captured-row { font-size: 16px; letter-spacing: 2px; color: var(--ink); }
-.board-stage { position: relative; }
 .chess-board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1 / 1; border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 12px 30px rgba(29, 39, 35, .07); }
 .sq { position: relative; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; aspect-ratio: 1 / 1; transition: background .15s ease; }
 .sq-light { background: #f5f4ef; }
@@ -178,12 +177,6 @@ h1 em, h2 em, .serif-accent { color: var(--green); font-family: var(--serif); fo
 .coord-rank, .coord-file { position: absolute; font-family: var(--mono); font-size: 9px; opacity: .65; pointer-events: none; }
 .coord-rank { top: 3px; left: 4px; }
 .coord-file { bottom: 2px; right: 4px; }
-
-.board-overlay[hidden] { display: none; }
-.board-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(29, 39, 35, 0.88); backdrop-filter: blur(4px); border: 1px solid var(--ink); animation: pageEnter 0.25s ease both; }
-.board-overlay-card { max-width: 420px; padding: 26px 24px; background: var(--paper); border: 1px solid var(--line); text-align: center; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22); }
-.board-overlay-text { margin: 0 0 14px; color: var(--ink); font-family: var(--serif); font-size: clamp(17px, 2.2vw, 21px); line-height: 1.55; font-weight: 500; }
-.board-overlay-timer { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); color: var(--green); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
 
 .chess-panel { padding: 28px; border: 1px solid #d5d9d0; background: var(--paper); }
 .chess-status { margin: 14px 0 6px; font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
@@ -421,3 +414,26 @@ body.is-leaving main {
     transition: none !important;
   }
 }
+
+/* ===== BLACK THEME: delete from here down to undo ===== */
+:root { --paper: #000; --ink: #f5f4ef; --muted: #a8b0ab; --line: #2c2c2c; }
+body { background: #000 !important; }
+.ambient-bg { display: none; }
+.site-header { background: rgba(0,0,0,.93); border-color: #2c2c2c; }
+.ticker, .featured-section, .game-section, .chess-section { background: #000; }
+
+/* Keeps text readable */
+.ticker-track, .trait-row span, .project-tags span { color: #c5ccc7; }
+.button-dark { background: #f5f4ef; color: #000; }
+.button-dark:hover { color: #fff; }
+.button-outline:hover:not(:disabled) { background: #1c1c1c; }
+.skip-link { color: #000; }
+.path-card:hover, .path-card[aria-expanded="true"] { background: #1c1c1c; }
+.path-grid, .path-card, .chess-panel { border-color: #2c2c2c; }
+.xp-track { background: #2c2c2c; }
+.black-dot { background: #000; }
+
+/* Light boxes keep dark text */
+.portrait-frame, .portrait-stamp, .art-index { color: #1d2723; }
+.about-profile .bg-done .bg-card, #olympiad .award-card { color: #1d2723; }
+.about-profile .bg-timeline .bg-node { box-shadow: 0 0 0 6px #000; }
